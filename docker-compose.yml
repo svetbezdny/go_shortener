@@ -1,0 +1,28 @@
+services:
+  redis_db:
+      container_name: redis_db
+      image: redis:latest
+      ports:
+        - "${REDIS_PORT}:${REDIS_PORT}"
+      volumes:
+        - redis_vol:/data
+      networks:
+        - shortener_net
+
+  redis_ui:
+      container_name: redis_ui
+      image: redis/redisinsight
+      ports:
+        - "${REDIS_UI_PORT}:${REDIS_UI_PORT}"
+      networks:
+        - shortener_net
+      depends_on:
+         - redis_db
+
+networks:
+  shortener_net:
+    driver: bridge
+
+volumes:
+  redis_vol:
+    driver: local
