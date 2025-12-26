@@ -19,6 +19,23 @@ services:
       depends_on:
          - redis_db
 
+  app:
+    container_name: shortener
+    build:
+      context: .
+    ports:
+      - "${PORT}:${PORT}"
+    environment:
+      HOST: ${HOST}
+      PORT: ${PORT}
+      REDIS_HOST: "redis_db"
+      REDIS_PORT: ${REDIS_PORT}
+    depends_on:
+      - redis_db
+    restart: on-failure
+    networks:
+      - shortener_net
+
 networks:
   shortener_net:
     driver: bridge

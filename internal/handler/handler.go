@@ -24,6 +24,10 @@ func NewHandler(cfg *config.Config, service service.Service) *Handler {
 	}
 }
 
+func (h *Handler) Index(c *gin.Context) {
+	c.HTML(http.StatusOK, "index.html", nil)
+}
+
 func (h *Handler) ShortURL(c *gin.Context) {
 	var req Request
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -58,7 +62,7 @@ func (h *Handler) RedirectToUrl(c *gin.Context) {
 	url, err := h.service.Get(slug)
 	if err != nil {
 		c.JSON(http.StatusNotFound, gin.H{
-			"error": err.Error(),
+			"error": "Page not found",
 		})
 		return
 	}

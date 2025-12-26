@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<title>URL Shortener</title>
+		<link rel="stylesheet" href="/static/css/style.css" />
+	</head>
+	<body>
+		<div class="page">
+			<div class="card">
+				<h1>Сокращение ссылок</h1>
+				<p class="description">
+					Вставьте длинный URL — мы превратим его в короткую и удобную
+					ссылку.
+				</p>
+
+				<div class="form">
+					<input
+						id="urlInput"
+						type="url"
+						placeholder="https://example.com/very/long/url"
+					/>
+					<button id="shortenBtn">Сократить</button>
+				</div>
+
+				<div id="result" class="result hidden">
+					<span>Готово:</span>
+					<a id="shortUrl" href="#" target="_blank"></a>
+					<button id="copyBtn">Копировать</button>
+				</div>
+			</div>
+		</div>
+
+		<script src="/static/js/main.js"></script>
+	</body>
+</html>
